@@ -1,8 +1,7 @@
-package br.com.projeto.cadastroconectado.model.service;
+package br.com.projeto.cadastroconectado.service;
 
 import br.com.projeto.cadastroconectado.model.entity.Usuario;
-import br.com.projeto.cadastroconectado.model.repository.IUsuario;
-import org.springframework.beans.factory.annotation.Autowired;
+import br.com.projeto.cadastroconectado.repository.UsuarioRepository;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -13,10 +12,10 @@ import java.util.List;
 public class UsuarioService {
 
 
-    private IUsuario repository;
+    private UsuarioRepository repository;
     private PasswordEncoder encoder;
 
-    public UsuarioService(IUsuario repository){
+    public UsuarioService(UsuarioRepository repository){
         this.repository = repository;
         this.encoder = new BCryptPasswordEncoder();
     }

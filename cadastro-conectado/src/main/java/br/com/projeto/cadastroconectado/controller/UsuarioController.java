@@ -2,11 +2,11 @@ package br.com.projeto.cadastroconectado.controller;
 
 import br.com.projeto.cadastroconectado.model.dto.LoginDTO;
 import br.com.projeto.cadastroconectado.model.entity.Usuario;
-import br.com.projeto.cadastroconectado.model.service.UsuarioService;
+import br.com.projeto.cadastroconectado.service.UsuarioService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -25,12 +25,12 @@ public class UsuarioController {
     }
 
     @PostMapping
-    public ResponseEntity<Usuario> criarUsuario(@RequestBody Usuario usuarioNovo){
+    public ResponseEntity<Usuario> criarUsuario(@Valid @RequestBody Usuario usuarioNovo){
         return ResponseEntity.ok(usuarioService.salvaUsuario(usuarioNovo));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Usuario> editarUsuario( @PathVariable Integer id,
+    public ResponseEntity<Usuario> editarUsuario( @Valid @PathVariable Integer id,
                                                   @RequestBody Usuario user) {
         return ResponseEntity.ok(usuarioService.editarUsuario(id, user));
     }
@@ -42,7 +42,7 @@ public class UsuarioController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<Void> login(@RequestBody LoginDTO dto) {
+    public ResponseEntity<Void> login(@Valid @RequestBody LoginDTO dto) {
 
         boolean validacao = usuarioService.validarSenha(dto.getEmail(), dto.getSenha());
 
